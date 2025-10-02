@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://ufv3ianh76ml"]
+
+[ext_resource type="PackedScene" uid="uid://c4663w1wrb6gl" path="res://scenes/components/hand.tscn" id="1_qiwy5"]
+
+[node name="WhacGame" type="Node2D"]
+
+[node name="hand" parent="." instance=ExtResource("1_qiwy5")]

@@ -1,0 +1,84 @@
+[gd_scene load_steps=8 format=4 uid="uid://c4663w1wrb6gl"]
+
+[ext_resource type="Script" uid="uid://qwkdrc61w5gm" path="res://scenes/components/hand.gd" id="1_8f02k"]
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_v3t86"]
+_data = PackedByteArray("AAADAAUAAAABAAAAyAAAACAAAADeAAAAUklGRtYAAABXRUJQVlA4TMoAAAAvx8AHECcgECCMGPH/ZUMgQNhR5r+AkICQzfH/m/kPAPBXUcFxI0lSNCNhwBwWVGkNALUHS/tvFDfF/YvovwK3bZQc87ajP4SncSnneH5JQRa5pJBLmv7uvyiWtJTMGFozd5kxfHBFnXY2cb17czdk9cE5KnpqyhLKicQk6icKIBmPeC0eWtI8uBNL+sb+rQQc0AUoWloAGXEmhC243pvNWCLAlcQ2u36JzrY4d99OHSimcX4tyAMg3yyVzBRPFEDKJlr5hT7BvxUA")
+size_override = Vector2(200, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8f02k"]
+atlas = SubResource("PortableCompressedTexture2D_v3t86")
+region = Rect2(0, 0, 100, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hyngy"]
+atlas = SubResource("PortableCompressedTexture2D_v3t86")
+region = Rect2(100, 0, 100, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myb8d"]
+atlas = SubResource("PortableCompressedTexture2D_v3t86")
+region = Rect2(0, 16, 100, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmf3u"]
+atlas = SubResource("PortableCompressedTexture2D_v3t86")
+region = Rect2(100, 16, 100, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j057c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8f02k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hyngy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_myb8d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmf3u")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8f02k")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[node name="hand" type="Node2D"]
+script = ExtResource("1_8f02k")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_j057c")
+animation = &"attack"
+offset = Vector2(32, 0)
+metadata/_aseprite_wizard_interface_config_ = {
+"animation_section": false,
+"layer_section": true,
+"pending_changes": {},
+"slice_section": false
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "res://assets/hand&bat.aseprite",
+"source_uid": 4305484053362308651
+}
+metadata/_aseprite_wizard_source_file_hash_ = "223a396a612f799d90a64ad52f1f321f"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
