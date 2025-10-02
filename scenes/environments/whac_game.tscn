@@ -1,7 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://ufv3ianh76ml"]
+[gd_scene load_steps=4 format=3 uid="uid://ufv3ianh76ml"]
 
 [ext_resource type="PackedScene" uid="uid://c4663w1wrb6gl" path="res://scenes/components/hand.tscn" id="1_qiwy5"]
+[ext_resource type="PackedScene" uid="uid://dndjfeibatr" path="res://scenes/components/cat.tscn" id="2_5hxcb"]
+[ext_resource type="PackedScene" uid="uid://bsl0iolfwvoy3" path="res://scenes/components/machine.tscn" id="2_oh8id"]
 
 [node name="WhacGame" type="Node2D"]
+
+[node name="machine" parent="." instance=ExtResource("2_oh8id")]
+position = Vector2(212, 119)
+
+[node name="cat" parent="." instance=ExtResource("2_5hxcb")]
+position = Vector2(164, 87)
 
 [node name="hand" parent="." instance=ExtResource("1_qiwy5")]

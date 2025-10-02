@@ -1,3 +1,8 @@
-[gd_scene format=3 uid="uid://bsl0iolfwvoy3"]
+[gd_scene load_steps=2 format=3 uid="uid://bsl0iolfwvoy3"]
+
+[ext_resource type="Texture2D" uid="uid://b32on2n7tbxbe" path="res://assets/machine_top.png" id="1_n8o3y"]
 
 [node name="machine" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_n8o3y")

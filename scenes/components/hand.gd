@@ -1,5 +1,6 @@
 extends Node2D
-@onready var animated_sprite_2d = $AnimatedSprite2D
+@onready var animation_player = $AnimationPlayer
+
 
 func _process(delta):
 	var mouse_pos = get_global_mouse_position()
@@ -11,9 +12,8 @@ func _unhandled_input(event):
 	if event.is_action_pressed("scroll_down"):
 		rotation_degrees -= 90
 	if event.is_action_pressed("left_click"):
-		animated_sprite_2d.play("attack")
+		animation_player.play("attack")
 
 
-
-func _on_animated_sprite_2d_animation_finished():
-	animated_sprite_2d.play("idle")
+func _on_animation_player_animation_finished(anim_name):
+	animation_player.play("RESET")

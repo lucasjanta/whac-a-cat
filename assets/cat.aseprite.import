@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://borch4o32ov2y"
+path="res://.godot/imported/cat.aseprite-fabaf47e085db9e31b73f66c4b72b8c5.res"
+
+[deps]
+
+source_file="res://assets/cat.aseprite"
+dest_files=["res://.godot/imported/cat.aseprite-fabaf47e085db9e31b73f66c4b72b8c5.res"]
+
+[params]
+
